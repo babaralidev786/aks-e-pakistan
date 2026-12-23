@@ -369,13 +369,33 @@ export const SEED_REVIEWS: CommunityReview[] = [
   },
 ];
 
-export const TEAM_MEMBERS = [
+export interface TeamMember {
+  initials: string;
+  name: string;
+  rollNo: string;
+  role: string;
+  bio: string;
+  avatarIconType: 'curator-lead' | 'visual-direction' | 'expeditions';
+  avatarBadgeLabel: string;
+  location: string;
+  cameraGear: string;
+  contributionsCount: string;
+  fieldExpertise: string[];
+}
+
+export const TEAM_MEMBERS: TeamMember[] = [
   {
     initials: 'MB',
     name: 'Maria Baloch',
     rollNo: '4443',
     role: 'Lead Curator & Archivist',
     bio: 'Leads regional heritage documentation, Commons attribution verification, and preservation of authentic landmarks across Sindh, Balochistan, and northern Pakistan.',
+    avatarIconType: 'curator-lead',
+    avatarBadgeLabel: 'Lead Archivist',
+    location: 'Khairpur & Karachi, Sindh',
+    cameraGear: 'Canon EOS R5 · 24-70mm f/2.8L',
+    contributionsCount: '180+ Archive Records',
+    fieldExpertise: ['Heritage Archival', 'Mughal Architecture', 'Commons Verification'],
   },
   {
     initials: 'SM',
@@ -383,6 +403,12 @@ export const TEAM_MEMBERS = [
     rollNo: '4297',
     role: 'Visual Direction & Field Notes',
     bio: 'Shapes the editorial tone, seasonal timing guides, and historical captions that connect every photographed landmark to its living culture.',
+    avatarIconType: 'visual-direction',
+    avatarBadgeLabel: 'Visual Director',
+    location: 'Lahore, Punjab',
+    cameraGear: 'Leica M11 & Medium Format Film',
+    contributionsCount: '14 Field Journals',
+    fieldExpertise: ['Visual Direction', 'Storytelling', 'Field Guides'],
   },
   {
     initials: 'MM',
@@ -390,5 +416,79 @@ export const TEAM_MEMBERS = [
     rollNo: '3773',
     role: 'Community & Tour Outreach',
     bio: 'Coordinates local photography expeditions, verified traveler reviews, and community contributions across all provinces of Pakistan.',
+    avatarIconType: 'expeditions',
+    avatarBadgeLabel: 'Expedition Lead',
+    location: 'Islamabad & Gilgit-Baltistan',
+    cameraGear: 'Sony A7 IV · 70-200mm f/4 G',
+    contributionsCount: '12 Alpine Expeditions',
+    fieldExpertise: ['Expedition Planning', 'Local Tour Guides', 'Community Reviews'],
   },
 ];
+
+export interface ArchiveContributor {
+  id: string;
+  name: string;
+  handle: string;
+  city: string;
+  verifiedPhotosCount: number;
+  primaryCategory: string;
+  specialty: string;
+}
+
+export const TOP_ARCHIVE_CONTRIBUTORS: ArchiveContributor[] = [
+  {
+    id: 'contrib_1',
+    name: 'Ibnazhar',
+    handle: '@ibnazhar',
+    city: 'Lahore & Jhelum, Punjab',
+    verifiedPhotosCount: 52,
+    primaryCategory: 'Architecture & Heritage',
+    specialty: 'Badshahi Mosque, Rohtas Fort & Lahore Fort intricate stone details',
+  },
+  {
+    id: 'contrib_2',
+    name: 'DilectusPK',
+    handle: '@dilectus_pk',
+    city: 'Karimabad, Gilgit-Baltistan',
+    verifiedPhotosCount: 44,
+    primaryCategory: 'Mountains & Valleys',
+    specialty: 'Hunza golden hours, Passu Cones & Ultar Glacier panoramas',
+  },
+  {
+    id: 'contrib_3',
+    name: 'Shahbaz Aslam',
+    handle: '@shahbaz_6669',
+    city: 'Lahore, Punjab',
+    verifiedPhotosCount: 38,
+    primaryCategory: 'Architecture',
+    specialty: 'Kashi-kari tilework and fresco details inside Wazir Khan Mosque',
+  },
+  {
+    id: 'contrib_4',
+    name: 'Omer Wazir',
+    handle: '@omerwazir',
+    city: 'Lahore, Punjab',
+    verifiedPhotosCount: 31,
+    primaryCategory: 'Heritage',
+    specialty: 'Documentary framing of Lahore Fort ramparts and Badshahi courtyard',
+  },
+  {
+    id: 'contrib_5',
+    name: 'Faran Shehryar Malik',
+    handle: '@faran_shehryar',
+    city: 'Lahore & Rawalpindi',
+    verifiedPhotosCount: 26,
+    primaryCategory: 'Urban Heritage',
+    specialty: 'Historic civic facades and colonial-era architecture across Punjab',
+  },
+  {
+    id: 'contrib_6',
+    name: 'Arooj-Un-Nisa',
+    handle: '@arooj_un_nisa',
+    city: 'Multan & Lahore, Punjab',
+    verifiedPhotosCount: 19,
+    primaryCategory: 'Cultural Monuments',
+    specialty: 'Mughal chhatris, sandstone filigree, and historic interior symmetry',
+  },
+];
+
