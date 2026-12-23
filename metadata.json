@@ -1,0 +1,6 @@
+{
+  "name": "Aks-e-Pakistan",
+  "description": "Curated verified Pakistani photography archive with high-resolution downloads, attribution details, local photography tours, traveler reviews, and travel tips.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

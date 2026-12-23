@@ -1,0 +1,165 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll([
+        'authorUid', 'authorName', 'destination', 'province', 'rating', 'title', 'comment', 'visitSeason', 'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'authorUid', 'authorName', 'destination', 'province', 'rating', 'title', 'comment', 'visitSeason', 'createdAt'
+      ])
+      && isValidId(data.authorUid)
+      && data.authorUid == request.auth.uid
+      && data.authorName is string && data.authorName.size() >= 2 && data.authorName.size() <= 80
+      && data.destination is string && data.destination.size() >= 2 && data.destination.size() <= 120
+      && data.province in ['Punjab', 'Sindh', 'Gilgit-Baltistan', 'KPK', 'Balochistan', 'AJK', 'Islamabad']
+      && data.rating is number && data.rating >= 1 && data.rating <= 5
+      && data.title is string && data.title.size() >= 3 && data.title.size() <= 120
+      && data.comment is string && data.comment.size() >= 10 && data.comment.size() <= 1000
+      && data.visitSeason is string && data.visitSeason.size() >= 2 && data.visitSeason.size() <= 40
+      && data.createdAt is timestamp;
+    }
+
+    function isValidBooking(data) {
+      return data.keys().hasAll([
+        'userId', 'tourId', 'tourTitle', 'travelerName', 'travelerEmail', 'travelerPhone',
+        'preferredDate', 'guests', 'totalPkr', 'skillLevel', 'notes', 'status', 'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'userId', 'tourId', 'tourTitle', 'travelerName', 'travelerEmail', 'travelerPhone',
+        'preferredDate', 'guests', 'totalPkr', 'skillLevel', 'notes', 'status', 'createdAt'
+      ])
+      && isValidId(data.userId)
+      && isValidId(data.tourId)
+      && data.tourTitle is string && data.tourTitle.size() >= 3 && data.tourTitle.size() <= 140
+      && data.travelerName is string && data.travelerName.size() >= 2 && data.travelerName.size() <= 80
+      && data.travelerEmail is string && data.travelerEmail.size() >= 5 && data.travelerEmail.size() <= 120
+      && data.travelerPhone is string && data.travelerPhone.size() >= 7 && data.travelerPhone.size() <= 30
+      && data.preferredDate is string && data.preferredDate.size() >= 8 && data.preferredDate.size() <= 20
+      && data.guests is number && data.guests >= 1 && data.guests <= 20
+      && data.totalPkr is number && data.totalPkr >= 0 && data.totalPkr <= 10000000
+      && data.skillLevel in ['Beginner', 'Enthusiast', 'Pro Photographer']
+      && data.notes is string && data.notes.size() <= 500
+      && data.status in ['confirmed', 'cancelled']
+      && data.createdAt is timestamp;
+    }
+
+    function isValidFavorite(data, userId, photoId) {
+      return data.keys().hasAll(['userId', 'photoId', 'createdAt'])
+      && data.keys().hasOnly(['userId', 'photoId', 'createdAt'])
+      && isValidId(data.userId)
+      && data.userId == userId
+      && data.userId == request.auth.uid
+      && isValidId(data.photoId)
+      && data.photoId == photoId
+      && data.createdAt is timestamp;
+    }
+
+    // Health check document for connection validation
+    match /test/connection {
+      allow get: if true;
+    }
+
+    // Admin registry (read own admin flag only)
+    match /admins/{adminId} {
+      allow get: if isVerifiedUser() && isValidId(adminId) && request.auth.uid == adminId;
+    }
+
+    // Public community reviews (no PII fields)
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId);
+      allow list: if true;
+      allow create: if isVerifiedUser()
+        && isValidId(reviewId)
+        && isValidReview(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(reviewId)
+        && isValidReview(incoming())
+        && (
+          isAdmin() ||
+          (
+            existing().authorUid == request.auth.uid
+            && incoming().authorUid == existing().authorUid
+            && incoming().createdAt == existing().createdAt
+            && incoming().diff(existing()).affectedKeys().hasOnly(['rating', 'title', 'comment', 'visitSeason'])
+          )
+        );
+      allow delete: if isVerifiedUser()
+        && isValidId(reviewId)
+        && (existing().authorUid == request.auth.uid || isAdmin());
+    }
+
+    // Private tour bookings containing traveler PII (owner-only access)
+    match /bookings/{bookingId} {
+      allow get: if isVerifiedUser()
+        && isValidId(bookingId)
+        && (existing().userId == request.auth.uid || isAdmin());
+      allow list: if isVerifiedUser()
+        && (existing().userId == request.auth.uid || isAdmin());
+      allow create: if isVerifiedUser()
+        && isValidId(bookingId)
+        && isValidBooking(incoming())
+        && incoming().userId == request.auth.uid
+        && incoming().status == 'confirmed'
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(bookingId)
+        && isValidBooking(incoming())
+        && (
+          isAdmin() ||
+          (
+            existing().userId == request.auth.uid
+            && existing().status != 'cancelled'
+            && incoming().userId == existing().userId
+            && incoming().createdAt == existing().createdAt
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'preferredDate', 'guests', 'notes'])
+          )
+        );
+      allow delete: if isVerifiedUser()
+        && isValidId(bookingId)
+        && (existing().userId == request.auth.uid || isAdmin());
+    }
+
+    // Per-user saved photographs
+    match /users/{userId}/favorites/{photoId} {
+      allow get: if isVerifiedUser() && isValidId(userId) && isValidId(photoId) && request.auth.uid == userId;
+      allow list: if isVerifiedUser() && isValidId(userId) && request.auth.uid == userId;
+      allow create: if isVerifiedUser()
+        && isValidId(userId)
+        && isValidId(photoId)
+        && isValidFavorite(incoming(), userId, photoId)
+        && incoming().createdAt == request.time;
+      allow delete: if isVerifiedUser() && isValidId(userId) && isValidId(photoId) && request.auth.uid == userId;
+    }
+  }
+}

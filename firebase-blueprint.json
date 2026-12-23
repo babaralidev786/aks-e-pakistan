@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "Review": {
+      "title": "Review",
+      "description": "A verified traveler or photographer review of a Pakistani destination or local photography tour.",
+      "type": "object",
+      "properties": {
+        "authorUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "destination": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "province": {
+          "type": "string",
+          "enum": [
+            "Punjab",
+            "Sindh",
+            "Gilgit-Baltistan",
+            "KPK",
+            "Balochistan",
+            "AJK",
+            "Islamabad"
+          ]
+        },
+        "rating": {
+          "type": "number"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "comment": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "visitSeason": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorUid",
+        "authorName",
+        "destination",
+        "province",
+        "rating",
+        "title",
+        "comment",
+        "visitSeason",
+        "createdAt"
+      ]
+    },
+    "TourBooking": {
+      "title": "TourBooking",
+      "description": "A local guided photography or heritage tour reservation in Pakistan.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tourId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tourTitle": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "travelerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "travelerEmail": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 120
+        },
+        "travelerPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30
+        },
+        "preferredDate": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 20
+        },
+        "guests": {
+          "type": "number"
+        },
+        "totalPkr": {
+          "type": "number"
+        },
+        "skillLevel": {
+          "type": "string",
+          "enum": ["Beginner", "Enthusiast", "Pro Photographer"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "tourId",
+        "tourTitle",
+        "travelerName",
+        "travelerEmail",
+        "travelerPhone",
+        "preferredDate",
+        "guests",
+        "totalPkr",
+        "skillLevel",
+        "notes",
+        "status",
+        "createdAt"
+      ]
+    },
+    "SavedPhoto": {
+      "title": "SavedPhoto",
+      "description": "A user's saved Pakistani archive photograph bookmark.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "photoId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "photoId", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Public traveler and photographer reviews for Pakistani places and tours."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/TourBooking" },
+      "description": "Private local tour bookings owned by the booking traveler."
+    },
+    "/users/{userId}/favorites/{photoId}": {
+      "schema": { "$ref": "#/entities/SavedPhoto" },
+      "description": "Per-user saved high-resolution photography archive favorites."
+    }
+  }
+}

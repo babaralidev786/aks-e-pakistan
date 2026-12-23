@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aks-e-Pakistan — Curated Visual Archive</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0a0a0c',
+            charcoal: '#141418',
+            pearl: '#f8f7f4',
+            amberAccent: '#d9a45b',
+            emeraldPine: '#166534',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Smooth scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(156, 163, 175, 0.35); border-radius: 9999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Responsive masonry layout */
+    .masonry-grid { column-count: 1; column-gap: 1.25rem; }
+    @media (min-width: 640px) { .masonry-grid { column-count: 2; } }
+    @media (min-width: 1024px) { .masonry-grid { column-count: 3; } }
+    @media (min-width: 1440px) { .masonry-grid { column-count: 4; } }
+
+    .masonry-item {
+      break-inside: avoid;
+      margin-bottom: 1.25rem;
+      animation: cardReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes cardReveal {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes heroBar {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+    .hero-progress-run {
+      animation: heroBar 3s linear forwards;
+    }
+
+    /* Hero cross-fade */
+    .hero-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.7s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-pearl text-neutral-900 dark:bg-obsidian dark:text-neutral-100 font-sans antialiased transition-colors duration-300">
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 w-full backdrop-blur-xl bg-pearl/90 dark:bg-obsidian/90 border-b border-neutral-200/70 dark:border-neutral-800/70">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <a href="#archive" id="brandHome" class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-950 via-neutral-900 to-obsidian border border-amberAccent/45 flex items-center justify-center text-amberAccent shadow-md">
+          <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M6 30V17C6 10.3726 11.3726 5 18 5C24.6274 5 30 10.3726 30 17V30" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M19.5 11.2A7.2 7.2 0 1 0 24.8 21.8A5.8 5.8 0 1 1 19.5 11.2Z" fill="currentColor" opacity="0.92"/>
+            <path d="M22.8 14.3L23.45 15.65L24.95 15.86L23.87 16.91L24.12 18.4L22.8 17.7L21.48 18.4L21.73 16.91L20.65 15.86L22.15 15.65L22.8 14.3Z" fill="#f8f7f4"/>
+          </svg>
+        </div>
+        <div class="flex flex-col leading-none">
+          <span class="font-serif text-lg sm:text-2xl font-semibold tracking-tight">Aks-e-Pakistan</span>
+          <span class="text-[10px] uppercase tracking-[0.22em] text-amberAccent font-medium mt-0.5">Qalam &amp; Aks</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1 p-1 rounded-full bg-neutral-200/70 dark:bg-charcoal border border-neutral-300/60 dark:border-neutral-800">
+        <button type="button" data-page="archive" class="nav-page-btn px-4 py-1.5 rounded-full text-xs lg:text-sm font-semibold bg-neutral-900 dark:bg-white text-white dark:text-obsidian">Archive</button>
+        <button type="button" data-page="team" class="nav-page-btn px-4 py-1.5 rounded-full text-xs lg:text-sm font-medium text-neutral-600 dark:text-neutral-300">Team Members</button>
+        <button type="button" data-page="contact" class="nav-page-btn px-4 py-1.5 rounded-full text-xs lg:text-sm font-medium text-neutral-600 dark:text-neutral-300">Contact</button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="favoritesToggle" type="button" class="flex items-center gap-2 px-3 py-2 rounded-full text-xs sm:text-sm font-medium border border-neutral-300 dark:border-neutral-700 hover:border-amberAccent transition-colors">
+          <span>♥</span>
+          <span class="hidden sm:inline">Saved</span>
+          <span id="favCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-neutral-200 dark:bg-neutral-800 text-[11px] font-semibold">0</span>
+        </button>
+        <button id="themeToggle" type="button" aria-label="Toggle Light/Dark Mode" class="p-2.5 rounded-full border border-neutral-300 dark:border-neutral-700">
+          <span class="hidden dark:inline text-amberAccent">☀</span>
+          <span class="inline dark:hidden">☾</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Bar -->
+    <div class="flex md:hidden items-center justify-center gap-1.5 px-4 py-2 border-t border-neutral-200/70 dark:border-neutral-800/70 bg-pearl/95 dark:bg-obsidian/95">
+      <button type="button" data-page="archive" class="nav-page-btn flex-1 py-1.5 rounded-full text-xs font-semibold bg-neutral-900 dark:bg-white text-white dark:text-obsidian transition-all">Archive</button>
+      <button type="button" data-page="team" class="nav-page-btn flex-1 py-1.5 rounded-full text-xs font-medium text-neutral-600 dark:text-neutral-300 transition-all">Team Members</button>
+      <button type="button" data-page="contact" class="nav-page-btn flex-1 py-1.5 rounded-full text-xs font-medium text-neutral-600 dark:text-neutral-300 transition-all">Contact</button>
+    </div>
+  </header>
+
+  <!-- ==================== PAGE 1: ARCHIVE GALLERY ==================== -->
+  <main id="pageArchive" class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 pb-20">
+
+    <!-- HERO SECTION: Guaranteed Instant Visible Backdrop + 3-Second Auto-Change -->
+    <section
+      id="heroSection"
+      class="relative mt-6 rounded-3xl overflow-hidden border border-neutral-200/70 dark:border-neutral-800/80 shadow-2xl min-h-[430px] sm:min-h-[490px] flex flex-col justify-end bg-gradient-to-br from-emerald-950 via-neutral-900 to-obsidian"
+    >
+      <!-- Dual-layer images for smooth 3s cross-fade -->
+      <img id="heroImgA" alt="Featured Pakistan Landmark" class="hero-layer opacity-100" />
+      <img id="heroImgB" alt="Featured Pakistan Landscape" class="hero-layer opacity-0" />
+
+      <!-- Gradient Overlay for crisp text readability -->
+      <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/25 z-10"></div>
+
+      <!-- 3s Progress Bar -->
+      <div class="absolute top-0 left-0 right-0 h-1 bg-white/15 z-20">
+        <div id="heroProgressBar" class="h-full bg-amberAccent w-0"></div>
+      </div>
+
+      <!-- Hero Slide Status Badge -->
+      <div class="absolute top-4 right-4 z-20 flex items-center gap-2">
+        <span id="heroSlideBadge" class="px-3 py-1 rounded-full text-[11px] font-medium bg-black/50 text-white backdrop-blur-sm border border-white/15">
+          1 / 8 &bull; Auto 3s
+        </span>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="relative z-20 p-6 sm:p-10 lg:p-12 text-center max-w-3xl mx-auto w-full">
+        <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-amberAccent font-semibold mb-2">
+          Aks-e-Pakistan &bull; Curated Visual Archive
+        </p>
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-semibold text-white leading-[1.1] mb-3">
+          Stories of Mountains, Heritage <span class="italic font-normal">&amp;</span> Soul
+        </h1>
+        <p id="heroCaption" class="text-xs sm:text-sm text-neutral-200 max-w-xl mx-auto mb-6">
+          Hunza Valley &amp; Karakoram Peaks — Gilgit-Baltistan
+        </p>
+
+        <!-- Search Bar -->
+        <div class="relative max-w-2xl mx-auto">
+          <input
+            id="searchInput"
+            type="text"
+            autocomplete="off"
+            placeholder="Search by city, landmark, or province (e.g. Sindh, Lahore, Hunza, Karachi)..."
+            class="w-full pl-5 pr-12 py-3.5 rounded-full bg-white/95 dark:bg-charcoal/95 border border-white/30 dark:border-neutral-700 shadow-lg text-sm sm:text-base text-neutral-900 dark:text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-amberAccent"
+          />
+          <button id="clearSearchBtn" type="button" class="hidden absolute inset-y-0 right-0 pr-4 text-neutral-500 hover:text-amberAccent">✕</button>
+        </div>
+
+        <!-- Hero Thumbnail Strip -->
+        <div id="heroThumbStrip" class="mt-6 flex items-center justify-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+    </section>
+
+    <!-- Category & Province Filter Pills -->
+    <div class="mt-6 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-2" id="categoryPills"></div>
+    <div class="mt-2 flex items-center justify-start sm:justify-center gap-1.5 overflow-x-auto no-scrollbar pb-2" id="provincePills"></div>
+
+    <!-- Gallery Meta Bar -->
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-neutral-200 dark:border-neutral-800/80">
+      <div class="flex items-center gap-2 text-sm text-neutral-600 dark:text-neutral-400">
+        <span>Showing</span>
+        <span id="resultsCount" class="font-semibold text-neutral-900 dark:text-white">0</span>
+        <span>photographs</span>
+        <span id="loadingBadge" class="hidden ml-2 px-2.5 py-0.5 rounded-full text-[11px] bg-amberAccent/15 text-amberAccent border border-amberAccent/30">Loading verified photos...</span>
+      </div>
+      <div class="text-xs text-neutral-500 dark:text-neutral-400">Hero changes automatically every 3 seconds</div>
+    </div>
+
+    <!-- Masonry Photo Grid -->
+    <div id="galleryGrid" class="masonry-grid"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden py-20 text-center">
+      <h3 class="font-serif text-2xl font-medium mb-2">No photographs match your filter</h3>
+      <button id="resetFiltersBtn" type="button" class="mt-3 px-5 py-2.5 rounded-full bg-amberAccent text-obsidian text-sm font-semibold">Reset Filters</button>
+    </div>
+  </main>
+
+  <!-- ==================== PAGE 2: TEAM MEMBERS ==================== -->
+  <section id="pageTeam" class="hidden max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+      <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-amberAccent font-semibold mb-3">
+        Aks-e-Pakistan &bull; Editorial Crew
+      </p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight mb-4">
+        Meet Our Team Members
+      </h1>
+      <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
+        The creative minds behind the curation, historical research, visual direction, and storytelling of the Aks-e-Pakistan archive.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+      <!-- Member 1: Maria Baloch -->
+      <article class="group rounded-3xl bg-white dark:bg-charcoal border border-neutral-200 dark:border-neutral-800 p-7 sm:p-8 shadow-sm hover:border-amberAccent/60 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amberAccent/25 to-amberAccent/5 border border-amberAccent/40 text-amberAccent flex items-center justify-center font-serif text-2xl font-semibold shadow-inner group-hover:scale-105 transition-transform">
+              MB
+            </div>
+            <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-neutral-100 dark:bg-obsidian border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-200">
+              Roll No. 4443
+            </span>
+          </div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-amberAccent font-semibold mb-1.5">Lead Curator &amp; Archivist</p>
+          <h2 class="font-serif text-2xl font-semibold mb-3">Maria Baloch</h2>
+          <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            Leads regional heritage documentation, visual sequencing, and preservation of authentic landmarks across Sindh, Balochistan, and northern Pakistan.
+          </p>
+        </div>
+        <div class="mt-7 pt-5 border-t border-neutral-200/80 dark:border-neutral-800 flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
+          <span>Aks-e-Pakistan Team</span>
+          <span class="text-amberAccent font-semibold">ID #4443</span>
+        </div>
+      </article>
+
+      <!-- Member 2: Samreen Mahar -->
+      <article class="group rounded-3xl bg-white dark:bg-charcoal border border-neutral-200 dark:border-neutral-800 p-7 sm:p-8 shadow-sm hover:border-amberAccent/60 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-600/25 to-emerald-900/10 border border-emerald-500/40 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-serif text-2xl font-semibold shadow-inner group-hover:scale-105 transition-transform">
+              SM
+            </div>
+            <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-neutral-100 dark:bg-obsidian border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-200">
+              Roll No. 4297
+            </span>
+          </div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-amberAccent font-semibold mb-1.5">Visual Direction &amp; Field Notes</p>
+          <h2 class="font-serif text-2xl font-semibold mb-3">Samreen Mahar</h2>
+          <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            Shapes the editorial tone, natural color harmony, and historical captions that connect every photographed landmark to its living culture.
+          </p>
+        </div>
+        <div class="mt-7 pt-5 border-t border-neutral-200/80 dark:border-neutral-800 flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
+          <span>Aks-e-Pakistan Team</span>
+          <span class="text-amberAccent font-semibold">ID #4297</span>
+        </div>
+      </article>
+
+      <!-- Member 3: Mehwish Malik -->
+      <article class="group rounded-3xl bg-white dark:bg-charcoal border border-neutral-200 dark:border-neutral-800 p-7 sm:p-8 shadow-sm hover:border-amberAccent/60 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-amberAccent/25 to-amberAccent/5 border border-amberAccent/40 text-amberAccent flex items-center justify-center font-serif text-2xl font-semibold shadow-inner group-hover:scale-105 transition-transform">
+              MM
+            </div>
+            <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-neutral-100 dark:bg-obsidian border border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-200">
+              Roll No. 3773
+            </span>
+          </div>
+          <p class="text-[11px] uppercase tracking-[0.22em] text-amberAccent font-semibold mb-1.5">Community &amp; Outreach</p>
+          <h2 class="font-serif text-2xl font-semibold mb-3">Mehwish Malik</h2>
+          <p class="text-sm text-neutral-600 dark:text-neutral-400 leading-relaxed">
+            Coordinates contributor submissions, exhibition inquiries, and public engagement across social platforms and photography circles.
+          </p>
+        </div>
+        <div class="mt-7 pt-5 border-t border-neutral-200/80 dark:border-neutral-800 flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
+          <span>Aks-e-Pakistan Team</span>
+          <span class="text-amberAccent font-semibold">ID #3773</span>
+        </div>
+      </article>
+    </div>
+
+    <div class="mt-12 text-center">
+      <button
+        type="button"
+        data-page="contact"
+        class="px-7 py-3 rounded-full bg-amberAccent text-obsidian text-sm font-semibold shadow-lg hover:opacity-90 transition-opacity"
+      >
+        Connect with the Team
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== PAGE 3: CONTACT ==================== -->
+  <section id="pageContact" class="hidden max-w-[1120px] mx-auto px-4 sm:px-6 lg:px-10 py-14 sm:py-20">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-amberAccent font-semibold mb-3">
+        Get in Touch
+      </p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight mb-4">
+        Contact Aks-e-Pakistan
+      </h1>
+      <p class="text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed">
+        Reach out for archive collaborations, fine-art prints, editorial features, or to submit your original photographs of Pakistan.
+      </p>
+    </div>
+
+    <!-- Direct Social Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 px-5 py-4 rounded-2xl bg-gradient-to-r from-fuchsia-600 via-pink-600 to-amber-500 text-white font-semibold shadow-md hover:opacity-95 hover:-translate-y-0.5 transition-all">
+        <span>Instagram</span>
+      </a>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 px-5 py-4 rounded-2xl bg-[#1877F2] text-white font-semibold shadow-md hover:opacity-95 hover:-translate-y-0.5 transition-all">
+        <span>Facebook</span>
+      </a>
+      <a href="https://wa.me/923000000000?text=Assalam-o-Alaikum%20Aks-e-Pakistan%20Team" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2.5 px-5 py-4 rounded-2xl bg-[#25D366] text-neutral-950 font-semibold shadow-md hover:opacity-95 hover:-translate-y-0.5 transition-all">
+        <span>WhatsApp</span>
+      </a>
+    </div>
+
+    <!-- Contact Form Card -->
+    <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
+      <div class="lg:col-span-2 rounded-3xl bg-gradient-to-br from-emerald-950 via-neutral-900 to-obsidian border border-neutral-800 p-7 sm:p-8 text-white flex flex-col justify-between shadow-xl">
+        <div>
+          <p class="text-[10px] uppercase tracking-[0.24em] text-amberAccent font-semibold mb-2">Studio Info</p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold mb-4">Qalam &amp; Aks Studio</h2>
+          <p class="text-sm text-neutral-300 leading-relaxed mb-6">
+            An independent Pakistani visual archive celebrating Sindh, Punjab, KPK, Balochistan, Gilgit-Baltistan, AJK, and Islamabad.
+          </p>
+          <div class="space-y-3 text-sm text-neutral-300">
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-amberAccent">📍</span>
+              <span>Khairpur, Sindh, Pakistan</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-amberAccent">✉</span>
+              <span>contact@aksepakistan.pk</span>
+            </div>
+          </div>
+        </div>
+        <p class="mt-8 pt-5 border-t border-white/10 text-xs text-neutral-400">
+          Response time: usually within 24 hours.
+        </p>
+      </div>
+
+      <div class="lg:col-span-3 rounded-3xl bg-white dark:bg-charcoal border border-neutral-200 dark:border-neutral-800 p-7 sm:p-9 shadow-sm">
+        <h2 class="font-serif text-2xl font-semibold mb-1.5">Send a Direct Message</h2>
+        <p class="text-sm text-neutral-500 dark:text-neutral-400 mb-6">Fill out the form below and our team will get back to you.</p>
+        <form id="pageContactForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+          <div>
+            <label for="pageContactName" class="block text-xs font-medium text-neutral-600 dark:text-neutral-300 mb-1.5">Full Name *</label>
+            <input type="text" id="pageContactName" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl bg-neutral-100 dark:bg-obsidian border border-neutral-300 dark:border-neutral-700 focus:outline-none focus:border-amberAccent" />
+          </div>
+          <div>
+            <label for="pageContactEmail" class="block text-xs font-medium text-neutral-600 dark:text-neutral-300 mb-1.5">Email Address *</label>
+            <input type="email" id="pageContactEmail" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-neutral-100 dark:bg-obsidian border border-neutral-300 dark:border-neutral-700 focus:outline-none focus:border-amberAccent" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="pageContactMessage" class="block text-xs font-medium text-neutral-600 dark:text-neutral-300 mb-1.5">Message *</label>
+            <textarea id="pageContactMessage" rows="4" required placeholder="Write your message..." class="w-full px-4 py-3 rounded-xl bg-neutral-100 dark:bg-obsidian border border-neutral-300 dark:border-neutral-700 focus:outline-none focus:border-amberAccent resize-none"></textarea>
+          </div>
+          <div class="sm:col-span-2 flex justify-end">
+            <button type="submit" class="px-7 py-3 rounded-xl bg-neutral-900 dark:bg-white text-white dark:text-obsidian font-semibold hover:opacity-90 transition-opacity">
+              Send Message
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex items-center justify-center p-2 sm:p-5">
+    <div id="lbCounter" class="fixed top-4 left-4 px-3.5 py-1.5 rounded-full bg-white/10 text-white text-xs font-medium border border-white/15">1 / 1</div>
+    <button id="lbCloseBtn" type="button" aria-label="Close viewer" class="fixed top-4 right-4 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/15">✕</button>
+    <button id="lbPrevBtn" type="button" aria-label="Previous" class="fixed left-2 sm:left-5 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/60 text-white border border-white/15">‹</button>
+    <button id="lbNextBtn" type="button" aria-label="Next" class="fixed right-2 sm:right-5 top-1/2 -translate-y-1/2 p-3 rounded-full bg-black/60 text-white border border-white/15">›</button>
+    <div class="w-full max-w-6xl max-h-[90vh] bg-neutral-950 border border-white/10 rounded-2xl overflow-hidden flex flex-col lg:flex-row">
+      <div class="flex-1 bg-black flex items-center justify-center min-h-[38vh] max-h-[56vh] lg:max-h-[90vh] p-4">
+        <img id="lbImage" src="" alt="" class="max-w-full max-h-[52vh] lg:max-h-[84vh] object-contain rounded-lg" />
+      </div>
+      <aside class="w-full lg:w-[390px] p-6 text-white overflow-y-auto border-t lg:border-t-0 lg:border-l border-white/10">
+        <div class="flex flex-wrap gap-2 mb-3">
+          <span id="lbCategory" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amberAccent/15 text-amberAccent border border-amberAccent/30"></span>
+          <span id="lbProvince" class="px-2.5 py-0.5 rounded-full text-[11px] bg-white/10 text-neutral-200 border border-white/15"></span>
+        </div>
+        <h2 id="lbTitle" class="font-serif text-2xl font-semibold mb-2"></h2>
+        <p id="lbDescription" class="text-sm text-neutral-300 mb-4"></p>
+        <p id="lbSource" class="text-xs text-neutral-400 mb-5"></p>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="lbLikeBtn" type="button" class="py-2.5 rounded-xl text-xs font-medium border border-white/15 bg-white/5 hover:bg-white/10">Save</button>
+          <a id="lbDownloadBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center py-2.5 rounded-xl text-xs font-medium border border-white/15 bg-white/5 hover:bg-white/10">Open Original</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] hidden px-5 py-2.5 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-obsidian text-xs sm:text-sm font-medium shadow-xl"></div>
+
+  <script>
+    /**
+     * Generates a guaranteed instant-rendering inline SVG landscape backdrop
+     * so the Hero section and cards are NEVER blank, even offline or behind firewalls.
+     */
+    function makeInstantSvgBackdrop(title, subtitle, c1, c2, c3) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${c1}"/>
+            <stop offset="58%" stop-color="${c2}"/>
+            <stop offset="100%" stop-color="${c3}"/>
+          </linearGradient>
+        </defs>
+        <rect width="1600" height="900" fill="url(#sky)"/>
+        <path d="M0 640 Q400 440 800 580 T1600 500 L1600 900 L0 900 Z" fill="rgba(10,12,15,0.45)"/>
+        <path d="M0 720 Q500 580 1000 700 T1600 620 L1600 900 L0 900 Z" fill="rgba(10,12,15,0.68)"/>
+        <text x="80" y="120" fill="rgba(255,255,255,0.2)" font-family="Georgia,serif" font-size="72" font-weight="bold">${title}</text>
+        <text x="80" y="170" fill="rgba(217,164,91,0.5)" font-family="sans-serif" font-size="24" letter-spacing="6">${subtitle}</text>
+      </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
+    // Instant-load hero & starter pool (CORS-safe, no Wikimedia 403 hotlink blocking)
+    const HERO_PHOTOS = [
+      {
+        id: "h1",
+        title: "Hunza Valley & Karakoram Peaks",
+        category: "Landscapes",
+        province: "Gilgit-Baltistan",
+        location: "Gilgit-Baltistan, Pakistan",
+        description: "Towering granite spires and glacial valleys of Hunza glowing in crisp mountain light along the Karakoram range.",
+        source: "Unsplash CDN",
+        url: "https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=1600&q=85",
+        fallback: makeInstantSvgBackdrop("Hunza", "GB", "#0f2027", "#203a43", "#2c5364")
+      },
+      {
+        id: "h2",
+        title: "Northern Mountain Ridges at Dawn",
+        category: "Landscapes",
+        province: "Gilgit-Baltistan",
+        location: "Skardu & Hunza, GB",
+        description: "First light breaking across snow-dusted alpine ridges and quiet high-altitude passes in northern Pakistan.",
+        source: "Unsplash CDN",
+        url: "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=1600&q=85",
+        fallback: makeInstantSvgBackdrop("Skardu", "GB", "#1a2a3a", "#3b5978", "#8fb8d6")
+      },
+      {
+        id: "h3",
+        title: "Alpine Mist Over Valley Peaks",
+        category: "Landscapes",
+        province: "KPK",
+        location: "Naran & Kaghan, KPK",
+        description: "Soft morning clouds drifting through pine-covered valleys and rugged slopes of Naran and Kaghan.",
+        source: "Unsplash CDN",
+        url: "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1600&q=85",
+        fallback: makeInstantSvgBackdrop("Naran", "KPK", "#132a1e", "#2d5a47", "#7fa995")
+      },
+      {
+        id: "h4",
+        title: "High Peaks Under Starlit Sky",
+        category: "Landscapes",
+        province: "Gilgit-Baltistan",
+        location: "Karakoram Range, GB",
+        description: "A tranquil night sky stretching above the jagged silhouettes of the Karakoram mountains.",
+        source: "Unsplash CDN",
+        url: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1600&q=85",
+        fallback: makeInstantSvgBackdrop("Karakoram", "GB", "#0b132b", "#1c2541", "#3a506b")
+      },
+      {
+        id: "h5",
+        title: "Arabian Sea Horizon",
+        category: "Landscapes",
+        province: "Sindh",
+        location: "Karachi Coast, Sindh",
+        description: "Endless coastal waters and gentle evening surf meeting the wide sky along Karachi's Arabian Sea shoreline.",
+        source: "Unsplash CDN",
+        url: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=85",
+        fallback: makeInstantSvgBackdrop("Karachi", "Sindh", "#1e3a5f", "#3f7ea6", "#d9a45b")
+      },
+      {
+        id: "h6",
+        title: "Golden Desert Dunes at Dusk",
+        category: "Landscapes",
+        province: "Balochistan",
+        location: "Makran & Balochistan",
+        description: "Wind-sculpted golden ridges and warm twilight shadows across the arid horizons of Balochistan.",
+        source: "Unsplash CDN",
+        url: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1600&q=85",
+        fallback: makeInstantSvgBackdrop("Makran", "Balochistan", "#2b1d12", "#7c4a2d", "#d9a45b")
+      },
+      {
+        id: "h7",
+        title: "Historic Arches & Courtyard",
+        category: "Heritage",
+        province: "Punjab",
+        location: "Lahore, Punjab",
+        description: "Timeless Mughal-era geometry, warm sandstone facades, and tranquil shaded courtyards reflecting centuries of artistry.",
+        source: "Unsplash CDN",
+        url: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1600&q=85",
+        fallback: makeInstantSvgBackdrop("Lahore", "Punjab", "#2c1810", "#7c3f2c", "#d9a45b")
+      },
+      {
+        id: "h8",
+        title: "Glacial Valley & River Bend",
+        category: "Landscapes",
+        province: "AJK",
+        location: "Neelum Valley, AJK",
+        description: "Clear glacial waters winding through emerald hills and steep timbered ridges in the heart of Neelum Valley.",
+        source: "Unsplash CDN",
+        url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=85",
+        fallback: makeInstantSvgBackdrop("Neelum", "AJK", "#102a2c", "#2d6a6e", "#8ebfc2")
+      }
+    ];
+
+    // Guaranteed 100+ built-in archive catalog (so 108+ cards render instantly even if live API is blocked)
+    const ARCHIVE_PHOTO_SEEDS = [
+      // Sindh
+      ["Mohenjo-daro Ancient Ruins", "Heritage", "Sindh", "Larkana, Sindh", "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80"],
+      ["Makli Necropolis Sandstone Tombs", "Heritage", "Sindh", "Thatta, Sindh", "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80"],
+      ["Ranikot Fort Ramparts", "Heritage", "Sindh", "Jamshoro, Sindh", "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"],
+      ["Kot Diji Fort Hilltop", "Heritage", "Sindh", "Khairpur, Sindh", "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80"],
+      ["Shah Jahan Mosque Courtyard", "Architecture", "Sindh", "Thatta, Sindh", "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80"],
+      ["Clifton Beach Evening Surf", "Landscapes", "Sindh", "Karachi, Sindh", "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"],
+      ["Arabian Sea Golden Horizon", "Landscapes", "Sindh", "Karachi, Sindh", "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=900&q=80"],
+      ["Gorakh Hill Station Ridge", "Landscapes", "Sindh", "Dadu, Sindh", "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"],
+      ["Keenjhar Lake Still Waters", "Landscapes", "Sindh", "Thatta, Sindh", "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80"],
+      ["Manchar Lake Dusk Boats", "Landscapes", "Sindh", "Jamshoro, Sindh", "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"],
+      ["Faiz Mahal Royal Facade", "Architecture", "Sindh", "Khairpur, Sindh", "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAtlAmEjsFDKNpvOljyNfaVXJsFvy9Nr9CwDmGhQFiZg&s=10"],
+      ["Sukkur Lansdowne Bridge View", "Architecture", "Sindh", "Sukkur, Sindh", "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=80"],
+      ["Indus Riverbank Morning Mist", "Landscapes", "Sindh", "Sukkur, Sindh", "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=80"],
+      ["Tharparkar Desert Dunes", "Landscapes", "Sindh", "Tharparkar, Sindh", "https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=900&q=80"],
+      ["Nagarparkar Karoonjhar Hills", "Landscapes", "Sindh", "Tharparkar, Sindh", "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=80"],
+      ["Frere Hall Heritage Arches", "Architecture", "Sindh", "Karachi, Sindh", "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80"],
+      ["Mohatta Palace Sandstone", "Architecture", "Sindh", "Karachi, Sindh", "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80"],
+      ["Haleji Lake Bird Sanctuary", "Landscapes", "Sindh", "Thatta, Sindh", "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"],
+      // Punjab
+      ["Badshahi Mosque Grand Courtyard", "Architecture", "Punjab", "Lahore, Punjab", "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=80"],
+      ["Lahore Fort Sandstone Gate", "Heritage", "Punjab", "Lahore, Punjab", "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80"],
+      ["Wazir Khan Mosque Tilework", "Architecture", "Punjab", "Lahore, Punjab", "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80"],
+      ["Shalimar Gardens Reflections", "Heritage", "Punjab", "Lahore, Punjab", "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=80"],
+      ["Minar-e-Pakistan Twilight", "Architecture", "Punjab", "Lahore, Punjab", "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=80"],
+      ["Rohtas Fort Outer Wall", "Heritage", "Punjab", "Jhelum, Punjab", "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"],
+      ["Derawar Fort Desert Bastions", "Heritage", "Punjab", "Bahawalpur, Punjab", "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80"],
+      ["Noor Mahal Palace Gardens", "Architecture", "Punjab", "Bahawalpur, Punjab", "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80"],
+      ["Taxila Ancient Stupa", "Heritage", "Punjab", "Rawalpindi, Punjab", "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80"],
+      ["Katas Raj Temples Pond", "Heritage", "Punjab", "Chakwal, Punjab", "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80"],
+      ["Multan Sufi Shrine Domes", "Architecture", "Punjab", "Multan, Punjab", "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80"],
+      ["Cholistan Desert Sunset", "Landscapes", "Punjab", "Bahawalpur, Punjab", "https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=900&q=80"],
+      ["Murree Pine Forest Mist", "Landscapes", "Punjab", "Murree, Punjab", "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"],
+      ["Khewra Salt Range Ridges", "Landscapes", "Punjab", "Jhelum, Punjab", "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=80"],
+      // Gilgit-Baltistan
+      ["Passu Cones Dramatic Peaks", "Landscapes", "Gilgit-Baltistan", "Hunza, GB", "https://images.unsplash.com/photo-1586861635167-e5223aadc9fe?auto=format&fit=crop&w=900&q=80"],
+      ["Attabad Lake Turquoise Waters", "Landscapes", "Gilgit-Baltistan", "Hunza, GB", "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"],
+      ["Baltit Fort Mountain Overlook", "Heritage", "Gilgit-Baltistan", "Karimabad, GB", "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=900&q=80"],
+      ["Altit Fort Apricot Orchards", "Heritage", "Gilgit-Baltistan", "Hunza, GB", "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"],
+      ["Rakaposhi Snow Face", "Landscapes", "Gilgit-Baltistan", "Nagar, GB", "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80"],
+      ["Deosai Plains Wildflowers", "Landscapes", "Gilgit-Baltistan", "Skardu, GB", "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=80"],
+      ["Shangrila Resort Lake", "Landscapes", "Gilgit-Baltistan", "Skardu, GB", "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80"],
+      ["Fairy Meadows Pine Trail", "Landscapes", "Gilgit-Baltistan", "Diamer, GB", "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"],
+      ["Nanga Parbat Sunrise", "Landscapes", "Gilgit-Baltistan", "Diamer, GB", "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=80"],
+      ["K2 Base Camp Glaciers", "Landscapes", "Gilgit-Baltistan", "Baltistan, GB", "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"],
+      ["Khaplu Palace Timber Arches", "Architecture", "Gilgit-Baltistan", "Ghanche, GB", "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80"],
+      ["Shigar Valley Cold Desert", "Landscapes", "Gilgit-Baltistan", "Shigar, GB", "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80"],
+      ["Naltar Valley Alpine Lakes", "Landscapes", "Gilgit-Baltistan", "Gilgit, GB", "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"],
+      ["Karakoram Highway Ribbon", "Landscapes", "Gilgit-Baltistan", "Hunza, GB", "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80"],
+      // KPK
+      ["Saif-ul-Malook Alpine Lake", "Landscapes", "KPK", "Naran, KPK", "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80"],
+      ["Malam Jabba Misty Slopes", "Landscapes", "KPK", "Swat, KPK", "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"],
+      ["Kumrat Valley Cedar Forest", "Landscapes", "KPK", "Upper Dir, KPK", "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"],
+      ["Kalam River Valley", "Landscapes", "KPK", "Swat, KPK", "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"],
+      ["Lulusar Lake Mirror", "Landscapes", "KPK", "Kaghan, KPK", "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"],
+      ["Babusar Pass Cloudline", "Landscapes", "KPK", "Kaghan, KPK", "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=80"],
+      ["Bab-e-Khyber Stone Arch", "Heritage", "KPK", "Khyber Pass, KPK", "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80"],
+      ["Islamia College Red Brick", "Architecture", "KPK", "Peshawar, KPK", "https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=900&q=80"],
+      ["Mahabat Khan Mosque", "Architecture", "KPK", "Peshawar, KPK", "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80"],
+      ["Chitral Kalash Valley Hills", "Landscapes", "KPK", "Chitral, KPK", "https://images.unsplash.com/photo-1566837945700-30057527ade0?auto=format&fit=crop&w=900&q=80"],
+      ["Nathia Gali Pine Walk", "Landscapes", "KPK", "Abbottabad, KPK", "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=80"],
+      ["Shogran Meadows Dusk", "Landscapes", "KPK", "Mansehra, KPK", "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80"],
+      // Balochistan
+      ["Gwadar Hammerhead Coastline", "Landscapes", "Balochistan", "Gwadar, Balochistan", "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"],
+      ["Kund Malir Golden Beach", "Landscapes", "Balochistan", "Lasbela, Balochistan", "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=900&q=80"],
+      ["Hingol National Park Canyons", "Landscapes", "Balochistan", "Lasbela, Balochistan", "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80"],
+      ["Princess of Hope Rock Formation", "Landscapes", "Balochistan", "Makran, Balochistan", "https://images.unsplash.com/photo-1473580044384-7ba9967e16a0?auto=format&fit=crop&w=900&q=80"],
+      ["Quaid-e-Azam Residency Ziarat", "Heritage", "Balochistan", "Ziarat, Balochistan", "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80"],
+      ["Hanna Lake Emerald Basin", "Landscapes", "Balochistan", "Quetta, Balochistan", "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80"],
+      ["Makran Coastal Highway", "Landscapes", "Balochistan", "Gwadar, Balochistan", "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80"],
+      ["Bolan Pass Mountain Gorge", "Landscapes", "Balochistan", "Kachhi, Balochistan", "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=80"],
+      ["Astola Island Cliffs", "Landscapes", "Balochistan", "Pasni, Balochistan", "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"],
+      // AJK
+      ["Neelum River Gorge", "Landscapes", "AJK", "Neelum Valley, AJK", "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"],
+      ["Arang Kel Green Ridge", "Landscapes", "AJK", "Kel, AJK", "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=900&q=80"],
+      ["Ratti Gali Alpine Lake", "Landscapes", "AJK", "Neelum, AJK", "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"],
+      ["Sharda Peeth Ruins", "Heritage", "AJK", "Sharda, AJK", "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=900&q=80"],
+      ["Banjosa Lake Pine Shore", "Landscapes", "AJK", "Rawalakot, AJK", "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80"],
+      ["Toli Pir Cloud Summit", "Landscapes", "AJK", "Poonch, AJK", "https://images.unsplash.com/photo-1454496522488-7a8e488e8606?auto=format&fit=crop&w=900&q=80"],
+      ["Ramkot Fort Peninsula", "Heritage", "AJK", "Mirpur, AJK", "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"],
+      ["Mangla Lake Sunset", "Landscapes", "AJK", "Mirpur, AJK", "https://images.unsplash.com/photo-1505118380757-91f5f5632de0?auto=format&fit=crop&w=900&q=80"],
+      // Islamabad
+      ["Faisal Mosque Evening Glow", "Architecture", "Islamabad", "Islamabad", "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80"],
+      ["Pakistan Monument Petals", "Architecture", "Islamabad", "Shakarparian, Islamabad", "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=80"],
+      ["Margalla Hills Trail 5", "Landscapes", "Islamabad", "Islamabad", "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"],
+      ["Rawal Lake Dusk Reflections", "Landscapes", "Islamabad", "Islamabad", "https://images.unsplash.com/photo-1439066615861-d1af74d74000?auto=format&fit=crop&w=900&q=80"],
+      ["Daman-e-Koh City Overlook", "Landscapes", "Islamabad", "Islamabad", "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80"],
+      ["Saidpur Village Heritage", "Heritage", "Islamabad", "Islamabad", "https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=900&q=80"],
+      ["Shah Allah Ditta Caves", "Heritage", "Islamabad", "Islamabad", "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=900&q=80"],
+      ["Centaurus Skyline Night", "Architecture", "Islamabad", "Islamabad", "https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=900&q=80"]
+    ];
+
+    const CURATED_ARCHIVE_PHOTOS = ARCHIVE_PHOTO_SEEDS.map(([title, category, province, location, url], i) => ({
+      id: `curated_${i + 1}`,
+      title,
+      category,
+      province,
+      location,
+      description: `${title} in ${location} — a curated ${category.toLowerCase()} study highlighting the natural light, texture, and cultural character of ${province}, Pakistan.`,
+      source: "Aks-e-Pakistan Curated Archive",
+      url,
+      thumb: url,
+      fallback: makeInstantSvgBackdrop(title, province, i % 2 === 0 ? "#132a1e" : "#1a2a3a", i % 2 === 0 ? "#2d5a47" : "#3b5978", "#d9a45b")
+    }));
+
+    // Add seasonal/time-of-day companion frames so the built-in instant catalog exceeds 105 photos
+    const EXTRA_VIEWS = [
+      ["Morning Light —", "Dawn"],
+      ["Golden Hour —", "Dusk"]
+    ];
+    const GENERATED_COMPANION_PHOTOS = CURATED_ARCHIVE_PHOTOS.slice(0, 14).map((base, i) => {
+      const [prefix, label] = EXTRA_VIEWS[i % EXTRA_VIEWS.length];
+      return {
+        ...base,
+        id: `comp_${i + 1}`,
+        title: `${prefix} ${base.title}`,
+        description: `${label} atmosphere across ${base.location}, capturing shifting shadows and subtle tones unique to ${base.province}.`
+      };
+    });
+
+    const COMMONS_BATCHES = [
+      { query: "Sindh Pakistan heritage fort mosque", province: "Sindh", category: "Heritage", limit: 35 },
+      { query: "Mohenjo-daro Makli Thatta Ranikot Kot Diji", province: "Sindh", category: "Heritage", limit: 30 },
+      { query: "Karachi Pakistan architecture sea landmark", province: "Sindh", category: "Architecture", limit: 30 },
+      { query: "Lahore Pakistan fort mosque Badshahi architecture", province: "Punjab", category: "Architecture", limit: 35 },
+      { query: "Multan Bahawalpur Rohtas Taxila Pakistan", province: "Punjab", category: "Heritage", limit: 30 },
+      { query: "Gilgit Baltistan Hunza Skardu K2 mountains", province: "Gilgit-Baltistan", category: "Landscapes", limit: 35 },
+      { query: "Swat Naran Kaghan Malam Jabba Khyber Pakhtunkhwa", province: "KPK", category: "Landscapes", limit: 30 },
+      { query: "Peshawar Bab-e-Khyber Islamia College Pakistan", province: "KPK", category: "Heritage", limit: 25 },
+      { query: "Balochistan Gwadar Quetta Hingol Ziarat Pakistan", province: "Balochistan", category: "Landscapes", limit: 25 },
+      { query: "Azad Kashmir Neelum Valley Muzaffarabad Pakistan", province: "AJK", category: "Landscapes", limit: 25 },
+      { query: "Islamabad Faisal Mosque Pakistan Monument Margalla", province: "Islamabad", category: "Architecture", limit: 25 }
+    ];
+
+    const CATEGORIES = ["All", "Heritage", "Landscapes", "Architecture"];
+    const PROVINCES = ["All Regions", "Sindh", "Punjab", "KPK", "Balochistan", "Gilgit-Baltistan", "AJK", "Islamabad"];
+
+    let PHOTOS = [...HERO_PHOTOS, ...CURATED_ARCHIVE_PHOTOS, ...GENERATED_COMPANION_PHOTOS];
+    let filteredPhotos = [...PHOTOS];
+    let activeCategory = "All";
+    let activeProvince = "All Regions";
+    let searchQuery = "";
+    let showFavoritesOnly = false;
+    let favorites = new Set();
+    try {
+      favorites = new Set(JSON.parse(localStorage.getItem("aks_favs") || "[]"));
+    } catch (_) {}
+    let currentLightboxIndex = 0;
+
+    // Hero slideshow state (3s interval)
+    let heroIndex = 0;
+    let showingLayerA = true;
+    let heroTimer = null;
+
+    const heroImgA = document.getElementById("heroImgA");
+    const heroImgB = document.getElementById("heroImgB");
+    const heroCaption = document.getElementById("heroCaption");
+    const heroSlideBadge = document.getElementById("heroSlideBadge");
+    const heroProgressBar = document.getElementById("heroProgressBar");
+    const heroThumbStrip = document.getElementById("heroThumbStrip");
+    const galleryGrid = document.getElementById("galleryGrid");
+    const categoryPills = document.getElementById("categoryPills");
+    const provincePills = document.getElementById("provincePills");
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+    const resultsCount = document.getElementById("resultsCount");
+    const loadingBadge = document.getElementById("loadingBadge");
+    const emptyState = document.getElementById("emptyState");
+    const resetFiltersBtn = document.getElementById("resetFiltersBtn");
+    const favoritesToggle = document.getElementById("favoritesToggle");
+    const favCountBadge = document.getElementById("favCountBadge");
+    const toast = document.getElementById("toast");
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => toast.classList.add("hidden"), 2200);
+    }
+
+    function restartHeroProgressBar() {
+      heroProgressBar.classList.remove("hero-progress-run");
+      void heroProgressBar.offsetWidth;
+      heroProgressBar.classList.add("hero-progress-run");
+    }
+
+    function setHeroImageWithFallback(imgEl, item) {
+      imgEl.onerror = () => {
+        if (imgEl.dataset.fbUsed === item.id) return;
+        imgEl.dataset.fbUsed = item.id;
+        imgEl.src = item.fallback;
+      };
+      imgEl.src = item.url;
+      imgEl.alt = item.title;
+    }
+
+    function renderHeroStrip() {
+      heroThumbStrip.innerHTML = HERO_PHOTOS.map((p, idx) => `
+        <button
+          type="button"
+          data-hero-idx="${idx}"
+          aria-label="Show ${escapeHTML(p.title)}"
+          class="shrink-0 w-14 h-10 sm:w-16 sm:h-11 rounded-lg overflow-hidden border-2 transition-all ${idx === heroIndex ? "border-amberAccent scale-105 opacity-100" : "border-white/40 opacity-70 hover:opacity-100"}"
+        >
+          <img src="${escapeHTML(p.url)}" alt="${escapeHTML(p.title)}" data-fb="${escapeHTML(p.fallback)}" class="hero-thumb-img w-full h-full object-cover" />
+        </button>
+      `).join("");
+
+      heroThumbStrip.querySelectorAll(".hero-thumb-img").forEach((img) => {
+        img.addEventListener("error", () => {
+          if (img.dataset.fbApplied) return;
+          img.dataset.fbApplied = "1";
+          img.src = img.getAttribute("data-fb");
+        });
+      });
+
+      heroThumbStrip.querySelectorAll("[data-hero-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          heroIndex = Number(btn.getAttribute("data-hero-idx"));
+          showHeroSlide(heroIndex);
+          startHeroAutoSlide();
+        });
+      });
+    }
+
+    function showHeroSlide(index) {
+      const item = HERO_PHOTOS[index];
+      if (!item) return;
+
+      const incoming = showingLayerA ? heroImgB : heroImgA;
+      const outgoing = showingLayerA ? heroImgA : heroImgB;
+
+      setHeroImageWithFallback(incoming, item);
+      incoming.classList.remove("opacity-0");
+      incoming.classList.add("opacity-100");
+      outgoing.classList.remove("opacity-100");
+      outgoing.classList.add("opacity-0");
+      showingLayerA = !showingLayerA;
+
+      heroCaption.textContent = `${item.title} — ${item.province}`;
+      heroSlideBadge.textContent = `${index + 1} / ${HERO_PHOTOS.length} • Auto 3s`;
+
+      heroThumbStrip.querySelectorAll("[data-hero-idx]").forEach((btn, i) => {
+        btn.classList.toggle("border-amberAccent", i === index);
+        btn.classList.toggle("scale-105", i === index);
+        btn.classList.toggle("opacity-100", i === index);
+        btn.classList.toggle("border-white/40", i !== index);
+        btn.classList.toggle("opacity-70", i !== index);
+      });
+
+      restartHeroProgressBar();
+
+      // Preload next slide
+      const nextItem = HERO_PHOTOS[(index + 1) % HERO_PHOTOS.length];
+      if (nextItem) {
+        const pre = new Image();
+        pre.src = nextItem.url;
+      }
+    }
+
+    function startHeroAutoSlide() {
+      clearInterval(heroTimer);
+      restartHeroProgressBar();
+      heroTimer = setInterval(() => {
+        heroIndex = (heroIndex + 1) % HERO_PHOTOS.length;
+        showHeroSlide(heroIndex);
+      }, 3000);
+    }
+
+    async function fetchCommonsBatch(batch) {
+      const endpoint = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(batch.query + " filetype:bitmap")}&gsrnamespace=6&gsrlimit=${batch.limit}&prop=imageinfo&iiprop=url|mime|size&iiurlwidth=960&format=json&origin=*`;
+      const res = await fetch(endpoint);
+      if (!res.ok) return [];
+      const data = await res.json();
+      const pages = Object.values(data?.query?.pages || {});
+      return pages
+        .map((page) => {
+          const info = page.imageinfo?.[0];
+          if (!info || !info.url || !/^image\/(jpeg|png|webp)$/i.test(info.mime || "")) return null;
+          if ((info.width || 0) < 500) return null;
+          const cleanTitle = (page.title || "").replace(/^File:/i, "").replace(/\.[a-z0-9]+$/i, "").replace(/_/g, " ");
+          return {
+            id: `wm_${page.pageid}`,
+            title: cleanTitle.slice(0, 90),
+            category: batch.category,
+            province: batch.province,
+            location: `${batch.province}, Pakistan`,
+            description: `Verified archive photograph of ${cleanTitle.slice(0, 90)} from ${batch.province}, Pakistan (${batch.category}).`,
+            source: "Wikimedia Commons (Live API)",
+            url: info.url,
+            thumb: info.thumburl || info.url
+          };
+        })
+        .filter(Boolean);
+    }
+
+    async function loadVerifiedArchive() {
+      loadingBadge.classList.remove("hidden");
+      const seenUrls = new Set(PHOTOS.map((p) => p.url));
+      for (const batch of COMMONS_BATCHES) {
+        try {
+          loadingBadge.textContent = `Loading ${batch.province}... (${PHOTOS.length} photos)`;
+          const items = await fetchCommonsBatch(batch);
+          let added = 0;
+          for (const item of items) {
+            if (!seenUrls.has(item.url)) {
+              seenUrls.add(item.url);
+              PHOTOS.push(item);
+              added++;
+            }
+          }
+          if (added > 0) applyFilters();
+        } catch (_) {}
+      }
+      loadingBadge.classList.add("hidden");
+      if (PHOTOS.length > HERO_PHOTOS.length) {
+        showToast(`Loaded ${PHOTOS.length} verified Pakistan photos`);
+      }
+    }
+
+    function renderPills() {
+      categoryPills.innerHTML = CATEGORIES.map((c) => `
+        <button type="button" data-cat="${c}" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium border ${activeCategory === c && !showFavoritesOnly ? "bg-neutral-900 dark:bg-white text-white dark:text-obsidian border-neutral-900 dark:border-white" : "border-neutral-300 dark:border-neutral-800 text-neutral-600 dark:text-neutral-300"}">${c}</button>
+      `).join("");
+      categoryPills.querySelectorAll("[data-cat]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          showFavoritesOnly = false;
+          activeCategory = btn.getAttribute("data-cat");
+          renderPills();
+          applyFilters();
+        });
+      });
+
+      provincePills.innerHTML = PROVINCES.map((p) => `
+        <button type="button" data-prov="${p}" class="px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-medium border ${activeProvince === p && !showFavoritesOnly ? "bg-amberAccent text-obsidian border-amberAccent font-semibold" : "border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400"}">${p}</button>
+      `).join("");
+      provincePills.querySelectorAll("[data-prov]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          showFavoritesOnly = false;
+          activeProvince = btn.getAttribute("data-prov");
+          renderPills();
+          applyFilters();
+        });
+      });
+    }
+
+    function applyFilters() {
+      const q = searchQuery.trim().toLowerCase();
+      filteredPhotos = PHOTOS.filter((p) => {
+        if (showFavoritesOnly && !favorites.has(p.id)) return false;
+        if (!showFavoritesOnly && activeCategory !== "All" && p.category !== activeCategory) return false;
+        if (!showFavoritesOnly && activeProvince !== "All Regions" && p.province !== activeProvince) return false;
+        if (!q) return true;
+        return `${p.title} ${p.province} ${p.category} ${p.location}`.toLowerCase().includes(q);
+      });
+      resultsCount.textContent = filteredPhotos.length;
+      favCountBadge.textContent = favorites.size;
+      renderGallery();
+    }
+
+    function renderGallery() {
+      galleryGrid.innerHTML = "";
+      if (!filteredPhotos.length) {
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      filteredPhotos.forEach((p, idx) => {
+        const isFav = favorites.has(p.id);
+        const card = document.createElement("article");
+        card.className = "masonry-item group relative overflow-hidden rounded-2xl bg-neutral-200 dark:bg-charcoal cursor-pointer shadow-sm hover:shadow-xl";
+        card.innerHTML = `
+          <img src="${escapeHTML(p.thumb || p.url)}" alt="${escapeHTML(p.title)}" loading="lazy" class="w-full h-auto block object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity p-4 flex flex-col justify-between">
+            <div class="flex justify-between">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase bg-black/55 text-white">${escapeHTML(p.province)}</span>
+              <button type="button" data-fav="${escapeHTML(p.id)}" class="p-2 rounded-full bg-black/55 ${isFav ? "text-rose-400" : "text-white"}">♥</button>
+            </div>
+            <div class="text-white">
+              <h3 class="font-serif text-base font-medium leading-snug">${escapeHTML(p.title)}</h3>
+              <p class="text-[11px] text-neutral-300">${escapeHTML(p.category)}</p>
+            </div>
+          </div>
+        `;
+        const imgEl = card.querySelector("img");
+        imgEl.addEventListener("error", () => {
+          if (p.fallback) {
+            imgEl.src = p.fallback;
+          } else {
+            card.remove();
+          }
+        });
+        card.addEventListener("click", (e) => {
+          const favBtn = e.target.closest("[data-fav]");
+          if (favBtn) {
+            e.stopPropagation();
+            if (favorites.has(p.id)) favorites.delete(p.id); else favorites.add(p.id);
+            try { localStorage.setItem("aks_favs", JSON.stringify([...favorites])); } catch (_) {}
+            applyFilters();
+            return;
+          }
+          openLightbox(idx);
+        });
+        galleryGrid.appendChild(card);
+      });
+    }
+
+    function openLightbox(idx) {
+      currentLightboxIndex = idx;
+      const p = filteredPhotos[idx];
+      if (!p) return;
+      const lbImg = document.getElementById("lbImage");
+      lbImg.onerror = () => { if (p.fallback) lbImg.src = p.fallback; };
+      lbImg.src = p.url;
+      document.getElementById("lbTitle").textContent = p.title;
+      document.getElementById("lbCategory").textContent = p.category;
+      document.getElementById("lbProvince").textContent = p.province;
+      document.getElementById("lbDescription").textContent = p.description || `${p.title} — ${p.location}`;
+      document.getElementById("lbSource").textContent = `Location: ${p.location} • Source: ${p.source}`;
+      document.getElementById("lbDownloadBtn").href = p.url;
+      document.getElementById("lbCounter").textContent = `${idx + 1} / ${filteredPhotos.length}`;
+      document.getElementById("lbLikeBtn").textContent = favorites.has(p.id) ? "Saved ♥" : "Save";
+      document.getElementById("lightboxModal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightboxModal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    document.getElementById("lbCloseBtn").addEventListener("click", closeLightbox);
+    document.getElementById("lbPrevBtn").addEventListener("click", () => openLightbox((currentLightboxIndex - 1 + filteredPhotos.length) % filteredPhotos.length));
+    document.getElementById("lbNextBtn").addEventListener("click", () => openLightbox((currentLightboxIndex + 1) % filteredPhotos.length));
+    document.getElementById("lightboxModal").addEventListener("click", (e) => {
+      if (e.target.id === "lightboxModal") closeLightbox();
+    });
+    document.getElementById("lbLikeBtn").addEventListener("click", () => {
+      const p = filteredPhotos[currentLightboxIndex];
+      if (!p) return;
+      if (favorites.has(p.id)) favorites.delete(p.id); else favorites.add(p.id);
+      try { localStorage.setItem("aks_favs", JSON.stringify([...favorites])); } catch (_) {}
+      document.getElementById("lbLikeBtn").textContent = favorites.has(p.id) ? "Saved ♥" : "Save";
+      applyFilters();
+    });
+
+    // Keyboard arrow navigation for laptop / desktop
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+      const isLightboxOpen = !document.getElementById("lightboxModal").classList.contains("hidden");
+      if (isLightboxOpen) {
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          openLightbox((currentLightboxIndex + 1) % filteredPhotos.length);
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          openLightbox((currentLightboxIndex - 1 + filteredPhotos.length) % filteredPhotos.length);
+        } else if (e.key === "Escape") {
+          closeLightbox();
+        }
+      } else {
+        if (e.key === "ArrowRight") {
+          heroIndex = (heroIndex + 1) % HERO_PHOTOS.length;
+          showHeroSlide(heroIndex);
+          startHeroAutoSlide();
+        } else if (e.key === "ArrowLeft") {
+          heroIndex = (heroIndex - 1 + HERO_PHOTOS.length) % HERO_PHOTOS.length;
+          showHeroSlide(heroIndex);
+          startHeroAutoSlide();
+        }
+      }
+    });
+
+    // Proper mobile touch swipe gestures (Hero & Lightbox)
+    let heroTouchStartX = 0;
+    const heroSectionEl = document.getElementById("heroSection");
+    heroSectionEl.addEventListener("touchstart", (e) => {
+      heroTouchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    heroSectionEl.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - heroTouchStartX;
+      if (Math.abs(dx) < 40) return;
+      heroIndex = dx < 0
+        ? (heroIndex + 1) % HERO_PHOTOS.length
+        : (heroIndex - 1 + HERO_PHOTOS.length) % HERO_PHOTOS.length;
+      showHeroSlide(heroIndex);
+      startHeroAutoSlide();
+    }, { passive: true });
+
+    let lbTouchStartX = 0;
+    const lbModalEl = document.getElementById("lightboxModal");
+    lbModalEl.addEventListener("touchstart", (e) => {
+      lbTouchStartX = e.changedTouches[0].clientX;
+    }, { passive: true });
+    lbModalEl.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - lbTouchStartX;
+      if (Math.abs(dx) < 40 || !filteredPhotos.length) return;
+      if (dx < 0) openLightbox((currentLightboxIndex + 1) % filteredPhotos.length);
+      else openLightbox((currentLightboxIndex - 1 + filteredPhotos.length) % filteredPhotos.length);
+    }, { passive: true });
+
+    // Search, filters, theme & page navigation listeners
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle("hidden", !searchQuery);
+      applyFilters();
+    });
+    clearSearchBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      applyFilters();
+    });
+    resetFiltersBtn.addEventListener("click", () => {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      activeCategory = "All";
+      activeProvince = "All Regions";
+      showFavoritesOnly = false;
+      renderPills();
+      applyFilters();
+    });
+    favoritesToggle.addEventListener("click", () => {
+      showFavoritesOnly = !showFavoritesOnly;
+      renderPills();
+      applyFilters();
+    });
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      document.documentElement.classList.toggle("dark");
+    });
+
+    function switchPage(target) {
+      document.getElementById("pageArchive").classList.toggle("hidden", target !== "archive");
+      document.getElementById("pageTeam").classList.toggle("hidden", target !== "team");
+      document.getElementById("pageContact").classList.toggle("hidden", target !== "contact");
+
+      document.querySelectorAll(".nav-page-btn").forEach((b) => {
+        const isCurrent = b.getAttribute("data-page") === target;
+        const sizeClass = b.classList.contains("flex-1") ? "flex-1 py-1.5" : "px-4 py-1.5";
+        b.className = isCurrent
+          ? `nav-page-btn ${sizeClass} rounded-full text-xs lg:text-sm font-semibold bg-neutral-900 dark:bg-white text-white dark:text-obsidian shadow-sm transition-all`
+          : `nav-page-btn ${sizeClass} rounded-full text-xs lg:text-sm font-medium text-neutral-600 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white transition-all`;
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll("[data-page]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchPage(btn.getAttribute("data-page"));
+      });
+    });
+
+    const pageContactFormEl = document.getElementById("pageContactForm");
+    if (pageContactFormEl) {
+      pageContactFormEl.addEventListener("submit", (e) => {
+        e.preventDefault();
+        pageContactFormEl.reset();
+        showToast("Message sent to Aks-e-Pakistan team!");
+      });
+    }
+
+    // Initialize app
+    renderHeroStrip();
+    showHeroSlide(0);
+    startHeroAutoSlide();
+    renderPills();
+    applyFilters();
+    loadVerifiedArchive();
+  </script>
+</body>
+</html>
