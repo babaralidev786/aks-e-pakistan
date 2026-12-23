@@ -25,6 +25,7 @@ interface ToursSectionProps {
   photosById: Map<string, VerifiedPhoto>;
   bookings: TourBookingRecord[];
   selectedBookingTourId: string | null;
+  prefillNotes?: string;
   onSelectTourForBooking: (tourId: string | null) => void;
   onCreateBooking: (booking: Omit<TourBookingRecord, 'id' | 'status' | 'createdAtLabel'>) => Promise<void>;
   onCancelBooking: (bookingId: string) => Promise<void>;
@@ -44,6 +45,7 @@ export function ToursSection({
   photosById,
   bookings,
   selectedBookingTourId,
+  prefillNotes,
   onSelectTourForBooking,
   onCreateBooking,
   onCancelBooking,
@@ -57,9 +59,15 @@ export function ToursSection({
   const [preferredDate, setPreferredDate] = useState('2027-04-15');
   const [guests, setGuests] = useState(2);
   const [skillLevel, setSkillLevel] = useState<'Beginner' | 'Enthusiast' | 'Pro Photographer'>('Enthusiast');
-  const [notes, setNotes] = useState('');
+  const [notes, setNotes] = useState(prefillNotes || '');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  React.useEffect(() => {
+    if (prefillNotes) {
+      setNotes(prefillNotes);
+    }
+  }, [prefillNotes, selectedBookingTourId]);
 
   const activeTour = tours.find((t) => t.id === selectedBookingTourId) || null;
   const visibleTours =

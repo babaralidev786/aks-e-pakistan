@@ -39,6 +39,7 @@ import {
 import { Navbar, type ActiveTab } from './components/Navbar';
 import { HeroCarousel } from './components/HeroCarousel';
 import { PhotoGallery } from './components/PhotoGallery';
+import { PakistanAtlasSection } from './components/PakistanAtlasSection';
 import { LightboxModal } from './components/LightboxModal';
 import { ToursSection, type TourBookingRecord } from './components/ToursSection';
 import { ReviewsSection } from './components/ReviewsSection';
@@ -105,6 +106,8 @@ function AksApp() {
 
   // Tour booking modal state
   const [selectedBookingTourId, setSelectedBookingTourId] = useState<string | null>(null);
+  const [prefillBookingNotes, setPrefillBookingNotes] = useState<string>('');
+  const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState(false);
 
   // Firebase Auth state
   const [authReady, setAuthReady] = useState(false);
@@ -138,6 +141,13 @@ function AksApp() {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
   }, [isDark]);
+
+  // Listen for Google Maps Platform quota-exceeded notifications
+  useEffect(() => {
+    const onQuotaExceeded = () => setGmpQuotaExceeded(true);
+    window.addEventListener('gmp-quota-exceeded', onQuotaExceeded);
+    return () => window.removeEventListener('gmp-quota-exceeded', onQuotaExceeded);
+  }, []);
 
   // Initial Firebase connection test + auth listener
   useEffect(() => {
@@ -535,6 +545,23 @@ function AksApp() {
 
   return (
     <div className="min-h-screen bg-[#f8f7f4] dark:bg-[#0a0a0c] text-neutral-900 dark:text-neutral-100 transition-colors duration-200 pb-20 md:pb-12">
+      {gmpQuotaExceeded && (
+        <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
+          <span>
+            Google Maps Platform quota reached. If you are the app owner, visit{' '}
+            <a
+              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline font-semibold text-amber-950 hover:text-amber-800"
+            >
+              maps developer site
+            </a>{' '}
+            for instructions to update your account.
+          </span>
+        </div>
+      )}
+
       <Navbar
         activeTab={activeTab}
         onSelectTab={(tab) => {
@@ -542,6 +569,7 @@ function AksApp() {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
         onBookTourClick={() => {
+          setPrefillBookingNotes('');
           setActiveTab('tours');
           setSelectedBookingTourId(LOCAL_TOURS[0].id);
           window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -585,12 +613,27 @@ function AksApp() {
           </>
         )}
 
+        {activeTab === 'atlas' && (
+          <PakistanAtlasSection
+            photos={VERIFIED_PAKISTAN_PHOTOS}
+            tours={LOCAL_TOURS}
+            onOpenPhoto={(photo) => setLightboxPhotoId(photo.id)}
+            onBookTourForLocation={(tourId, notes) => {
+              setPrefillBookingNotes(notes);
+              setActiveTab('tours');
+              setSelectedBookingTourId(tourId);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
+
         {activeTab === 'tours' && (
           <ToursSection
             tours={LOCAL_TOURS}
             photosById={photosById}
             bookings={bookings}
             selectedBookingTourId={selectedBookingTourId}
+            prefillNotes={prefillBookingNotes}
             onSelectTourForBooking={setSelectedBookingTourId}
             onCreateBooking={handleCreateBooking}
             onCancelBooking={handleCancelBooking}
@@ -615,7 +658,17 @@ function AksApp() {
         <p>
           Aks-e-Pakistan · {VERIFIED_PAKISTAN_PHOTOS.length} Verified Pakistani Photographs with Open Attribution
         </p>
-        <div className="flex items-center gap-5">
+        <div className="flex flex-wrap items-center gap-5">
+          <button
+            type="button"
+            onClick={() => {
+              setActiveTab('atlas');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="hover:text-neutral-900 dark:hover:text-white transition-colors"
+          >
+            Live Pakistan Map
+          </button>
           <button
             type="button"
             onClick={() => {

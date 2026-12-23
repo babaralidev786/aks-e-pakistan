@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Camera, Compass, BookOpen, MessageSquare, Users, Menu, X } from 'lucide-react';
+import { Camera, Compass, BookOpen, Globe2, MessageSquare, Users, Menu, X } from 'lucide-react';
 
-export type ActiveTab = 'gallery' | 'tours' | 'reviews' | 'blog' | 'about';
+export type ActiveTab = 'gallery' | 'atlas' | 'tours' | 'reviews' | 'blog' | 'about';
 
 interface NavbarProps {
   activeTab: ActiveTab;
@@ -11,9 +11,10 @@ interface NavbarProps {
 
 const NAV_ITEMS: { id: ActiveTab; label: string; mobileLabel: string; icon: React.ReactNode }[] = [
   { id: 'gallery', label: 'Gallery', mobileLabel: 'Gallery', icon: <Camera className="w-5 h-5" /> },
-  { id: 'tours', label: 'Local Tours', mobileLabel: 'Tours', icon: <Compass className="w-5 h-5" /> },
+  { id: 'atlas', label: 'Live Map', mobileLabel: 'Map', icon: <Globe2 className="w-5 h-5" /> },
+  { id: 'tours', label: 'Tours', mobileLabel: 'Tours', icon: <Compass className="w-5 h-5" /> },
   { id: 'reviews', label: 'Reviews', mobileLabel: 'Reviews', icon: <MessageSquare className="w-5 h-5" /> },
-  { id: 'blog', label: 'Travel Blog', mobileLabel: 'Blog', icon: <BookOpen className="w-5 h-5" /> },
+  { id: 'blog', label: 'Blog', mobileLabel: 'Blog', icon: <BookOpen className="w-5 h-5" /> },
   { id: 'about', label: 'Editorial', mobileLabel: 'Team', icon: <Users className="w-5 h-5" /> },
 ];
 
@@ -42,7 +43,7 @@ export function Navbar({ activeTab, onSelectTab, onBookTourClick }: NavbarProps)
           {/* Zone 2: Concise Single-Line Navigation Links */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex items-center gap-4 lg:gap-7 min-w-0"
+            className="hidden md:flex items-center gap-3.5 lg:gap-6 min-w-0"
           >
             {NAV_ITEMS.map((item) => {
               const isActive = activeTab === item.id;
@@ -127,7 +128,7 @@ export function Navbar({ activeTab, onSelectTab, onBookTourClick }: NavbarProps)
       {/* Mobile Bottom Thumb-Zone Navigation (56px height -> combined sticky <= 13.5% on 844px screen) */}
       <nav
         aria-label="Mobile Navigation"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-[#f8f7f4]/95 dark:bg-[#0a0a0c]/95 backdrop-blur-xl border-t border-neutral-200 dark:border-neutral-800 grid grid-cols-5 items-center"
+        className="md:hidden fixed bottom-0 left-0 right-0 z-40 h-14 bg-[#f8f7f4]/95 dark:bg-[#0a0a0c]/95 backdrop-blur-xl border-t border-neutral-200 dark:border-neutral-800 grid grid-cols-6 items-center"
       >
         {NAV_ITEMS.map((item) => {
           const isActive = activeTab === item.id;
@@ -151,4 +152,5 @@ export function Navbar({ activeTab, onSelectTab, onBookTourClick }: NavbarProps)
     </>
   );
 }
+
 
